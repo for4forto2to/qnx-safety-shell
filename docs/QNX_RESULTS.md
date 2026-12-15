@@ -101,6 +101,21 @@ QNX failover freeze window for the dual-track A/B:
 
 Report: `results/qnx_baseline/report.html`.
 
+## Interpretation notes
+
+- `platform_mask=0x7` in the console is a capability bitmask
+  (`QSS_PLATFORM_AFFINITY|RT|MLOCK`), not a CPU runmask. The executor is bound
+  to CPU 3 (`1 << 3`) and the planner to CPU 0; `ready.txt` records `cpu=3`.
+- The shared-memory mailbox is not a seqlock. The reader uses a bounded
+  eight-attempt generation check and returns `-EBUSY` if it cannot obtain a
+  stable copy; the executor treats that as no plan and falls back. A
+  single-attempt read is future WCET hardening, not a current claim.
+- The fallback is a 1-D constant-deceleration stop on the known track. It is
+  not an obstacle-aware reachability tube or a CBF. The prototype also has no
+  external hardware watchdog or CAN/Ethernet output loop.
+- The QNX evidence here is a 14 s / 1,400-cycle guest run on QSTI for QEMU;
+  longer high-load runs are not claimed.
+
 ## Reproduce
 
 1. Boot the QSTI.
