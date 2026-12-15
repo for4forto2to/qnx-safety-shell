@@ -84,6 +84,28 @@ QNX reports:
 - The optional synthetic contention probe is a diagnostic mechanism, not a
   safety dependency.
 
+### Technical scope and reviewer clarifications
+
+- The console's `platform_mask=0x7` is a **capability bitmask**
+  (`QSS_PLATFORM_AFFINITY|RT|MLOCK`), not a CPU runmask. The actual QNX CPU
+  runmask is `1ULL << cpu`; the executor is bound to CPU 3 and the planner to
+  CPU 0. `results/qnx_failover/ready.txt` records `cpu=3` and `priority=90`.
+- The shared-memory mailbox is **not a seqlock**. A SIGKILLed writer cannot
+  make the reader spin on an odd sequence word. The reader currently uses a
+  bounded eight-attempt generation check and returns `-EBUSY` if it cannot
+  obtain a stable copy; the executor treats that as "no plan" and enters
+  fallback. A single-attempt read is a possible future WCET hardening.
+- The fallback is a **1-D constant-deceleration stop along the known track**.
+  It is not an obstacle-aware reachability tube or a CBF; the
+  `rt_tube_executor` name predates that future safety-tube design. A real
+  automotive deployment also needs an external hardware watchdog and
+  deterministic CAN/Ethernet output, which this software-in-the-loop prototype
+  does not claim.
+- The QNX evidence is a **14 s / 1,400-cycle** guest run on QSTI for QEMU,
+  not a long-duration production stress test. The repository's `make verify`
+  covers the functional fault sequence; longer high-load runs remain future
+  work.
+
 ## Submission package
 
 - [Devpost copy](docs/SUBMISSION_COPY.md) — elevator pitch, inspiration, build
