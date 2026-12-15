@@ -143,6 +143,76 @@ QNX report: results/qnx_failover/report.html
 Baseline report: results/qnx_baseline/report.html
 ```
 
+## Devpost Additional Info
+
+### Submitter type / country
+
+```text
+Individual
+Country of residence: choose the country where you actually reside (China if
+you are in China; do not leave the default Afghanistan entry).
+```
+
+### Category
+
+```text
+Automotive & Mobility
+```
+
+The project is a vehicle safety shell with a 100 Hz executor and a
+planner-to-vehicle trajectory; Robotics & Medical is a weaker fit.
+
+### Build and run instructions (QNX version, target, toolchain)
+
+```text
+Target: QNX 8.0 x86_64, running in the QNX Quick Start Target Image (QSTI) for
+QEMU; host: Linux/WSL2; QEMU 10.2.1 with KVM.
+Toolchain: QNX SDP 8.0 qcc (GCC 12.2.0).
+
+Host verification:
+  make verify
+QNX cross-build:
+  source ~/qnx800/qnxsdp-env.sh && make -f Makefile.qnx
+QSTI run:
+  copy bin-qnx/* and qnx/run_demo.sh to /tmp/qss on the guest, then run
+  `sudo sh run_demo.sh` in the QNX shell.
+
+Setup and QSTI launch details are in docs/QNX_SETUP.md; captured QNX guest
+results are in results/qnx_failover/report.html.
+```
+
+### How the project meets the main QNX technology requirement
+
+```text
+The project builds and runs on QNX SDP 8.0, target QNX 8.0 x86_64 in QSTI for
+QEMU. QNX Software Center 2.0.4 installed the SDP and QSTI; qcc 12.2.0 is the
+toolchain.
+
+QNX-specific code is in src/platform.c: ThreadCtl(_NTO_TCTL_RUNMASK, ...) pins
+the executor to CPU 3, sched_setscheduler uses SCHED_FIFO priority 90, and
+mlockall locks the process. src/rt_tube_executor.c is the 100 Hz trusted
+control loop; src/safety.c owns the local constant-deceleration fallback and
+the 500 ms re-arm window; src/protocol.c validates complete plans and
+implements the shared-memory mailbox. src/mock_planner.c is the untrusted
+adversarial planner.
+
+The QNX guest run in qnx/run_demo.sh reports backend=qnx and platform mask
+0x7 (CPU affinity, SCHED_FIFO, mlockall). The captured QNX console in the demo
+(scene 2, about 0:57-1:37) and results/qnx_failover/report.html show 1,400
+control cycles, 0 deadline misses, and P99 wake latency 772 microseconds.
+```
+
+### AI tools used
+
+```text
+DeepSeek (architecture critique, C11 implementation/review, fault-injection
+test harness, report generation, and demo script), edge-tts (synthetic English
+voiceover), Python/Pillow/ffmpeg (telemetry-driven video rendering).
+```
+
+If Claude Code or Google Gemini were used during the project, add them with
+their actual role; otherwise leave them out.
+
 ## YouTube title
 
 ```text
