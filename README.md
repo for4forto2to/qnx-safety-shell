@@ -6,7 +6,7 @@ A process-isolated safety shell that lets an unreliable AI planner propose
 trajectories while a 100 Hz QNX 8.0 executor validates every plan and owns the
 fallback.
 
-[QNX Global Hackathon 2026](https://qnx.devpost.com/) · [GitHub](https://github.com/for4forto2to/qnx-safety-shell) ·
+[QNX Global Hackathon 2026](https://qnx.devpost.com/) · [Devpost project](https://devpost.com/software/qnx-8-0-deterministic-safety-shell) · [GitHub](https://github.com/for4forto2to/qnx-safety-shell) ·
 Category recommendation: **Automotive & Mobility** · **QNX 8.0** · **MIT License**
 
 | Demo video | Core A/B result |
