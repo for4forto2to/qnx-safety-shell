@@ -138,7 +138,7 @@ Canvas 2D
 
 ```text
 Repository: https://github.com/for4forto2to/qnx-safety-shell
-Video: PUBLISHED_YOUTUBE_URL
+Video: https://youtu.be/XG_zb78IxGU
 QNX report: results/qnx_failover/report.html
 Baseline report: results/qnx_baseline/report.html
 ```

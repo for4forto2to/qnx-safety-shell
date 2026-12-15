@@ -4,6 +4,10 @@
 
 QNX 8.0 Deterministic Safety Shell: Isolating Unreliable AI Planners (QNX Global Hackathon)
 
+## Video URL
+
+https://youtu.be/XG_zb78IxGU
+
 ## Description
 
 https://github.com/for4forto2to/qnx-safety-shell

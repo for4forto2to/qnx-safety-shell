@@ -11,11 +11,10 @@ Category recommendation: **Automotive & Mobility** · **QNX 8.0** · **MIT Licen
 
 | Demo video | Core A/B result |
 | --- | --- |
-| [![Watch the 2:12 demo](video/thumbnail_1280x720.jpg)](https://youtu.be/YOUR_VIDEO_ID) | ![Inline baseline to QNX safety shell comparison](docs/assets/qnx-ab.png) |
+| [![Watch the 2:12 demo](video/thumbnail_1280x720.jpg)](https://youtu.be/XG_zb78IxGU) | ![Inline baseline to QNX safety shell comparison](docs/assets/qnx-ab.png) |
 
-*Replace `YOUR_VIDEO_ID` with the public YouTube link after upload. The demo is
-a data-driven motion-graphics replay of captured QNX telemetry; it is not a
-live screen recording.*
+The demo is a data-driven motion-graphics replay of captured QNX telemetry; it
+is not a live screen recording.
 
 ## 30 seconds to understand
 

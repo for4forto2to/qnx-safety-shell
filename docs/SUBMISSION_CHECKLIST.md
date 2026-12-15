@@ -13,12 +13,13 @@
 
 ## Video
 
-- [ ] Public YouTube video, under 3 minutes (current cut: about 2:12).
-- [ ] YouTube title and description copied from `docs/SUBMISSION_COPY.md`.
+- [x] Public YouTube video, under 3 minutes (current cut: about 2:12):
+      https://youtu.be/XG_zb78IxGU
+- [x] YouTube title and description copied from `docs/SUBMISSION_COPY.md`
+      (description needs the repository URL added).
 - [ ] Thumbnail uploaded from `video/thumbnail_1280x720.jpg`.
-- [ ] Video is **Public**, not Private or Unlisted.
-- [ ] Video description uses the final public repository URL and the final
-      YouTube URL; replace `PUBLISHED_YOUTUBE_URL` in `SUBMISSION_COPY.md`.
+- [x] Video is **Public**, not Private or Unlisted.
+- [ ] Video description uses the final public repository URL (`https://github.com/for4forto2to/qnx-safety-shell`).
 
 ## Devpost
 
