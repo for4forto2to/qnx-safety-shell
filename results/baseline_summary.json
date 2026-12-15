@@ -1,0 +1,63 @@
+{
+  "cycles": 1000,
+  "duration_s": 12.000033,
+  "deadline_limit_ms": 10.0,
+  "deadline_misses": 1,
+  "missed_periods": 200,
+  "wake_late_us": {
+    "p50": 29.5805,
+    "p99": 66.0637,
+    "max": 2000166.733
+  },
+  "compute_us": {
+    "p50": 0.395,
+    "p99": 1.0600999999999998,
+    "max": 24.86
+  },
+  "probe_enabled": false,
+  "probe_us": {
+    "p50": 0.0,
+    "p99": 0.0,
+    "max": 0.0
+  },
+  "backpressure_events": 0,
+  "max_speed_mps": 1.4992,
+  "max_plan_age_ms": 0.0,
+  "mode_counts": {
+    "0": 51,
+    "1": 949
+  },
+  "mode_transitions": [
+    {
+      "time_s": 0.520021,
+      "mode": 1,
+      "switch_count": 1
+    }
+  ],
+  "mode_switch_count": 1,
+  "fallback_episodes": 0,
+  "rearm_episodes": 0,
+  "platform_mask": 7,
+  "platform_recorded": true,
+  "platform": {
+    "affinity": true,
+    "rt": true,
+    "mlock": true
+  },
+  "cpu": "0",
+  "priority": "90",
+  "planner_start_s": 0.0,
+  "events": [
+    {
+      "time_s": 4.000023742,
+      "label": "fault_start",
+      "detail": "inline inference stall"
+    },
+    {
+      "time_s": 6.000127832,
+      "label": "fault_end",
+      "detail": "inline inference stall"
+    }
+  ],
+  "variant": "baseline"
+}

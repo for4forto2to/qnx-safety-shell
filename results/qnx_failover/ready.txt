@@ -1,0 +1,4 @@
+start_ns=46604466788
+platform_mask=7
+cpu=3
+priority=90

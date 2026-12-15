@@ -1,0 +1,6 @@
+time_s,label,detail
+1.509017464,invalid_start,injected by planner
+1.909003519,invalid_end,injected by planner
+4.003173596,SIGSTOP,freeze planner
+6.501605177,SIGCONT,resume planner
+8.501127275,SIGKILL,kill planner

@@ -1,0 +1,119 @@
+{
+  "cycles": 1200,
+  "duration_s": 12.000028,
+  "deadline_limit_ms": 10.0,
+  "deadline_misses": 0,
+  "missed_periods": 0,
+  "wake_late_us": {
+    "p50": 30.326,
+    "p99": 62.88954999999999,
+    "max": 126.921
+  },
+  "compute_us": {
+    "p50": 0.86,
+    "p99": 2.5803,
+    "max": 6.42
+  },
+  "probe_enabled": false,
+  "probe_us": {
+    "p50": 0.0,
+    "p99": 0.0,
+    "max": 0.0
+  },
+  "backpressure_events": 0,
+  "max_speed_mps": 1.1144,
+  "max_plan_age_ms": 298.316,
+  "mode_counts": {
+    "0": 50,
+    "1": 459,
+    "2": 237,
+    "3": 454
+  },
+  "mode_transitions": [
+    {
+      "time_s": 0.510042,
+      "mode": 1,
+      "switch_count": 1
+    },
+    {
+      "time_s": 1.510047,
+      "mode": 2,
+      "switch_count": 2
+    },
+    {
+      "time_s": 2.17005,
+      "mode": 3,
+      "switch_count": 3
+    },
+    {
+      "time_s": 2.420024,
+      "mode": 1,
+      "switch_count": 4
+    },
+    {
+      "time_s": 4.260023,
+      "mode": 2,
+      "switch_count": 5
+    },
+    {
+      "time_s": 5.120027,
+      "mode": 3,
+      "switch_count": 6
+    },
+    {
+      "time_s": 7.010023,
+      "mode": 1,
+      "switch_count": 7
+    },
+    {
+      "time_s": 8.760033,
+      "mode": 2,
+      "switch_count": 8
+    },
+    {
+      "time_s": 9.610041,
+      "mode": 3,
+      "switch_count": 9
+    }
+  ],
+  "mode_switch_count": 9,
+  "fallback_episodes": 3,
+  "rearm_episodes": 2,
+  "platform_mask": 7,
+  "platform_recorded": true,
+  "platform": {
+    "affinity": true,
+    "rt": true,
+    "mlock": true
+  },
+  "cpu": "3",
+  "priority": "90",
+  "planner_start_s": 0.0,
+  "events": [
+    {
+      "time_s": "1.509017464",
+      "label": "invalid_start",
+      "detail": "injected by planner"
+    },
+    {
+      "time_s": "1.909003519",
+      "label": "invalid_end",
+      "detail": "injected by planner"
+    },
+    {
+      "time_s": "4.003173596",
+      "label": "SIGSTOP",
+      "detail": "freeze planner"
+    },
+    {
+      "time_s": "6.501605177",
+      "label": "SIGCONT",
+      "detail": "resume planner"
+    },
+    {
+      "time_s": "8.501127275",
+      "label": "SIGKILL",
+      "detail": "kill planner"
+    }
+  ]
+}

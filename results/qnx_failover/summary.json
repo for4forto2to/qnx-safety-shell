@@ -1,0 +1,104 @@
+{
+  "cycles": 1400,
+  "duration_s": 14.000604,
+  "deadline_limit_ms": 10.0,
+  "deadline_misses": 0,
+  "missed_periods": 0,
+  "wake_late_us": {
+    "p50": 623.947,
+    "p99": 772.3971099999997,
+    "max": 1724.281
+  },
+  "compute_us": {
+    "p50": 1.459,
+    "p99": 22.70388999999999,
+    "max": 223.877
+  },
+  "probe_enabled": false,
+  "probe_us": {
+    "p50": 0.0,
+    "p99": 0.0,
+    "max": 0.0
+  },
+  "backpressure_events": 0,
+  "max_speed_mps": 1.1349,
+  "max_plan_age_ms": 297.956,
+  "mode_counts": {
+    "0": 154,
+    "1": 468,
+    "2": 238,
+    "3": 540
+  },
+  "mode_transitions": [
+    {
+      "time_s": 1.5506,
+      "mode": 1,
+      "switch_count": 1
+    },
+    {
+      "time_s": 2.540691,
+      "mode": 2,
+      "switch_count": 2
+    },
+    {
+      "time_s": 3.200603,
+      "mode": 3,
+      "switch_count": 3
+    },
+    {
+      "time_s": 3.440668,
+      "mode": 1,
+      "switch_count": 4
+    },
+    {
+      "time_s": 5.340685,
+      "mode": 2,
+      "switch_count": 5
+    },
+    {
+      "time_s": 6.210634,
+      "mode": 3,
+      "switch_count": 6
+    },
+    {
+      "time_s": 7.580834,
+      "mode": 1,
+      "switch_count": 7
+    },
+    {
+      "time_s": 9.370631,
+      "mode": 2,
+      "switch_count": 8
+    },
+    {
+      "time_s": 10.220612,
+      "mode": 3,
+      "switch_count": 9
+    }
+  ],
+  "mode_switch_count": 9,
+  "fallback_episodes": 3,
+  "rearm_episodes": 2,
+  "platform_mask": 7,
+  "platform_recorded": true,
+  "platform": {
+    "affinity": true,
+    "rt": true,
+    "mlock": true
+  },
+  "cpu": "3",
+  "priority": "90",
+  "planner_start_s": 0.0,
+  "events": [
+    {
+      "time_s": "2.533706513",
+      "label": "invalid_start",
+      "detail": "recorded by planner"
+    },
+    {
+      "time_s": "2.933611969",
+      "label": "invalid_end",
+      "detail": "recorded by planner"
+    }
+  ]
+}

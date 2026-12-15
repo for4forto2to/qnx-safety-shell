@@ -1,0 +1,3 @@
+time_s,label,detail
+4.000023742,fault_start,inline inference stall
+6.000127832,fault_end,inline inference stall

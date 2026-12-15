@@ -1,0 +1,62 @@
+{
+  "cycles": 1000,
+  "duration_s": 12.000842,
+  "deadline_limit_ms": 10.0,
+  "deadline_misses": 1,
+  "missed_periods": 200,
+  "wake_late_us": {
+    "p50": 704.4590000000001,
+    "p99": 883.8178399999999,
+    "max": 2001872.541
+  },
+  "compute_us": {
+    "p50": 0.64,
+    "p99": 1.9992999999999999,
+    "max": 3.848
+  },
+  "probe_enabled": false,
+  "probe_us": {
+    "p50": 0.0,
+    "p99": 0.0,
+    "max": 0.0
+  },
+  "backpressure_events": 0,
+  "max_speed_mps": 1.4992,
+  "max_plan_age_ms": 0.0,
+  "mode_counts": {
+    "0": 51,
+    "1": 949
+  },
+  "mode_transitions": [
+    {
+      "time_s": 0.520783,
+      "mode": 1,
+      "switch_count": 1
+    }
+  ],
+  "mode_switch_count": 1,
+  "fallback_episodes": 0,
+  "rearm_episodes": 0,
+  "platform_mask": 7,
+  "platform_recorded": true,
+  "platform": {
+    "affinity": true,
+    "rt": true,
+    "mlock": true
+  },
+  "cpu": "0",
+  "priority": "90",
+  "planner_start_s": 0.0,
+  "events": [
+    {
+      "time_s": "5.000681764",
+      "label": "fault_start",
+      "detail": "inline inference stall"
+    },
+    {
+      "time_s": "7.001818869",
+      "label": "fault_end",
+      "detail": "inline inference stall"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+QCC ?= qcc
+CFLAGS ?= -O2 -g -Wall -Wextra -std=c11 \
+	-D_QNX_SOURCE -D_POSIX_C_SOURCE=200809L -Isrc
+LDFLAGS ?= -pthread -lm
+
+COMMON := src/protocol.c src/shm.c src/platform.c src/safety.c src/telemetry.c \
+	src/probe.c
+
+.PHONY: all clean test
+
+all: bin-qnx/rt_tube_executor bin-qnx/mock_planner bin-qnx/baseline_inline \
+	bin-qnx/test_safety
+
+bin-qnx:
+	mkdir -p bin-qnx
+
+bin-qnx/rt_tube_executor: src/rt_tube_executor.c $(COMMON) | bin-qnx
+	$(QCC) $(CFLAGS) $^ -o $@ $(LDFLAGS)
+
+bin-qnx/mock_planner: src/mock_planner.c $(COMMON) | bin-qnx
+	$(QCC) $(CFLAGS) $^ -o $@ $(LDFLAGS)
+
+bin-qnx/baseline_inline: src/baseline_inline.c $(COMMON) | bin-qnx
+	$(QCC) $(CFLAGS) $^ -o $@ $(LDFLAGS)
+
+bin-qnx/test_safety: tests/test_safety.c src/protocol.c src/safety.c \
+	src/probe.c src/platform.c | bin-qnx
+	$(QCC) $(CFLAGS) $^ -o $@ $(LDFLAGS)
+
+test: bin-qnx/test_safety
+	./bin-qnx/test_safety
+
+clean:
+	rm -rf bin-qnx
